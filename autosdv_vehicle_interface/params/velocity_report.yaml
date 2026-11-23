@@ -22,10 +22,23 @@
     # a short one that reads far too fast; 3 rejects that pair.
     gap_median_window: 3
 
+    # The speed is the distance over the edges of the last speed_window [s]
+    # (at least min_edges of them), not each gap: car B's gaps are uneven
+    # enough at low speed that gap speeds jumped 0.5-9.6 m/s within a second
+    # while the count stayed steady (2026-11-23). gap_median_window does not
+    # apply then. After a stop it reads 0 until min_edges edges have arrived,
+    # and it rises at most max_accel [m/s^2], so a wheel rocking on a magnet
+    # at the start reads near 0 (velocity_estimator.py).
+    speed_window: 0.3
+    min_edges: 3
+    max_accel: 3.0
+
     # The car's hall sensor switches twice per magnet (LOW arriving, HIGH
     # leaving), each switch a burst of edges microseconds apart. A burst ends
     # after burst_gap [s] of quiet; only the burst that settles at active_level
     # (KY-003: 0, the magnet under it) counts (hall_sensor.py). Car A at 5 V,
     # 2026-10-28: one burst per switch, none between magnets.
-    burst_gap: 0.001
+    # 3 ms (was 1 ms) also merges a switch that bounces for longer; at
+    # 10 km/h a magnet passes every 10 ms.
+    burst_gap: 0.003
     active_level: 0

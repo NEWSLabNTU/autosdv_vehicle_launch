@@ -116,3 +116,83 @@ def test_gap_median_must_be_positive():
     import pytest
     with pytest.raises(ValueError):
         VelocityEstimator(D, gap_median=0)
+
+
+# ---- window mode (speed_window > 0): distance over a time window, car B 2026-11-23
+
+def window_estimator(**kw):
+    args = dict(window=0.3, min_edges=3, max_accel=3.0)
+    args.update(kw)
+    return VelocityEstimator(D, **args)
+
+
+def run(est, edges, until_ns, step_ns=50_000_000):
+    """Feed edges and sample report() every step; return the reported speeds."""
+    out, i = [], 0
+    for now in range(edges[0], until_ns, step_ns):
+        while i < len(edges) and edges[i] <= now:
+            est.on_edge(edges[i])
+            i += 1
+        out.append(est.report(now))
+    return out
+
+
+def steady(v, n, t0=1_000_000_000):
+    gap = int(round(D / v * 1e9))
+    return [t0 + k * gap for k in range(n)]
+
+
+def test_window_steady_speed():
+    edges = steady(0.5, 60)
+    vs = run(window_estimator(), edges, edges[-1])
+    tail = vs[len(vs) // 2:]
+    assert min(tail) == pytest.approx(0.5, rel=0.02)
+    assert max(tail) == pytest.approx(0.5, rel=0.02)
+
+
+def test_window_extra_count_is_not_a_spike():
+    """A switch counted twice (3 ms apart) at 0.3 m/s moves the estimate by one marker at most."""
+    edges = steady(0.3, 40)
+    edges = sorted(edges + [edges[20] + 3_000_000, edges[30] + 3_000_000])
+    win_mode = run(window_estimator(), edges, edges[-1])
+    assert max(win_mode[10:]) < 0.3 * 1.5
+
+
+def test_window_rocking_at_standstill_reads_near_zero():
+    """Five sensor flips within 40 ms, then nothing: the car has not moved."""
+    t0 = 1_000_000_000
+    edges = [t0 + k * 8_000_000 for k in range(5)]
+    vs = run(window_estimator(), edges, t0 + 2_000_000_000)
+    assert max(vs) < 0.15
+    assert vs[-1] == 0.0
+
+
+def test_window_reads_zero_until_min_edges():
+    est = window_estimator()
+    t0 = 1_000_000_000
+    est.on_edge(t0)
+    est.on_edge(t0 + 100_000_000)
+    assert est.report(t0 + 100_000_000) == 0.0
+
+
+def test_window_acceleration_from_rest_follows():
+    """A start at 1.5 m/s^2 (under the cap) is reported within the window's lag."""
+    t, v, edges, a = 1_000_000_000, 0.0, [], 1.5
+    x, dt = 0.0, 1_000_000
+    while v < 2.0:
+        v += a * dt / 1e9
+        x += v * dt / 1e9
+        t += dt
+        if x >= D * (len(edges) + 1):
+            edges.append(t)
+    est = window_estimator()
+    for e in edges:
+        est.on_edge(e)
+    assert est.report(edges[-1]) == pytest.approx(2.0, abs=0.35)
+
+
+def test_window_off_is_the_gap_mode():
+    edges = edge_train()
+    a = run(VelocityEstimator(D, gap_median=3), edges, edges[-1])
+    b = run(VelocityEstimator(D, gap_median=3, window=0.0, max_accel=0.0), edges, edges[-1])
+    assert a == b

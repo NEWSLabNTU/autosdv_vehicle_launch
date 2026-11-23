@@ -48,6 +48,11 @@ class AutoSdvVelocityReportNode(Node):
         self.declare_parameter('hardware', HARDWARE_REAL)
         # 1 = each edge gap alone; 3 rejects a late GPIO callback (velocity_estimator.py)
         self.declare_parameter('gap_median_window', 1)
+        # speed over a time window instead of each gap (0 = off), at least min_edges edges,
+        # rising at most max_accel (0 = off) (velocity_estimator.py)
+        self.declare_parameter('speed_window', 0.0)
+        self.declare_parameter('min_edges', 3)
+        self.declare_parameter('max_accel', 0.0)
         # real only: quiet time [s] that ends an edge burst, and the level a burst
         # settles at when a magnet arrives (hall_sensor.py)
         self.declare_parameter('burst_gap', DEFAULT_BURST_GAP)
@@ -65,7 +70,10 @@ class AutoSdvVelocityReportNode(Node):
         self.distance_per_marker = wheel_circumference_meters / self.markers_per_rotation
         self.estimator = VelocityEstimator(
             self.distance_per_marker,
-            gap_median=self.get_parameter('gap_median_window').get_parameter_value().integer_value)
+            gap_median=self.get_parameter('gap_median_window').get_parameter_value().integer_value,
+            window=float(self.get_parameter('speed_window').value),
+            min_edges=int(self.get_parameter('min_edges').value),
+            max_accel=float(self.get_parameter('max_accel').value))
         self.clock = self.get_clock()
 
         # The hall sensor: one burst per magnet on the car, the rc_sim plant's edges in simulation
