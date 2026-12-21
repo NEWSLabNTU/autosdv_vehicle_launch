@@ -1,11 +1,13 @@
 # The RC car's planning parameters
 
-Autoware's planning files, changed where the RC car (and the classroom it drives in)
+Autoware's planning files, changed where the RC car (and the small indoor tracks it drives on)
 needs them. Each file sits at the sub-path the stock file has under
 `autoware_launch/config/` (and AutoSDV's fork of it, `autosdv_launch/config/`), and
 `autosdv_launch`'s `vehicle_param.py` loads it in place of the stock one whenever
-`vehicle_model:=autosdv_vehicle`: every car instance, `sim`, `twin` and `just sim rc`.
-`vehicle_model:=sample_vehicle` (replays, the planning simulator) gets stock values.
+`vehicle_model:=autosdv_vehicle`: every car instance, `sim`, `twin`, `just sim rc`, and
+the logging simulation and `just sim planning`, which both default to it.
+Only an explicit `vehicle_model:=sample_vehicle` (also the bare
+`planning_simulator.launch.xml`'s default) gets stock values.
 
 Each file is a copy of upstream's (Autoware 1.5.0) with the changed lines marked
 `AutoSDV rc:`. Only files that differ from stock live here; to change another one,
@@ -23,7 +25,7 @@ are (an include of `vehicle_param.launch.py`). Re-diff after an Autoware upgrade
 | `mission_planner.param.yaml` | arrival overshoot 2.0 -> 0.2 m | a lap is one route whose goal sits about 0.5-1 m behind the start; with 2.0 the route counts as arrived the moment Auto is pressed |
 | `path_optimizer.param.yaml` | `enable_outside_drivable_area_stop` true -> false | a lap's path wraps round the loop; the drivable-area check misjudges it and holds the car at 0 m/s at the start. The lanes, the speed limit and the transmitter remain |
 | `trajectory_checker.param.yaml` | curvature 1.0 -> 1.2 | the car turns at 0.88 m radius (curvature 1.14); 1.0 rejects curves it can drive |
-| `velocity_smoother.param.yaml` | `sparse_min_interval_distance` 4.0 -> 0.5 | far ahead of the car the smoother resamples the path every 4 m; on a 0.9 m-radius U-turn the chords meet at a corner the planning validator rejects (relative angle > 2.0 rad), and the MRM stops the car before the turn. 0.5 drives it (RC planning sim, final-project example map, 2026-12-08) |
+| `velocity_smoother.param.yaml` | `sparse_min_interval_distance` 4.0 -> 0.5 | far ahead of the car the smoother resamples the path every 4 m; on a 0.9 m-radius U-turn the chords meet at a corner the planning validator rejects (relative angle > 2.0 rad), and the MRM stops the car before the turn. 0.5 drives it (RC planning sim, a small indoor loop map, 2026-12-08) |
 
 Control uses Autoware's stock values: no control file differs, so none is here.
 
