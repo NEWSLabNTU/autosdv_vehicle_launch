@@ -204,7 +204,7 @@ def test_mrm_comfortable_stop_passes_by_default(make_node):
 
 
 def test_mrm_comfortable_stop_brakes_when_configured(make_node):
-    # What the Lab 2 launch turns on: its planner ignores the velocity limit a
+    # What the waypoint follower's launch turns on: its planner ignores the velocity limit a
     # comfortable stop acts through.
     node = make_node(emergency_stop_on_any_mrm=True)
     velocity(node, 1.0)
@@ -239,7 +239,7 @@ def test_wheel_speed_check_switch_at_run_time(make_node):
     assert not result[0].successful
 
 
-def test_student_controller_selected_by_parameter(make_node):
+def test_plugin_controller_selected_by_parameter(make_node):
     node = make_node(
         speed_controller_class="autosdv_vehicle_interface.speed_controller:SpeedPID",
     )

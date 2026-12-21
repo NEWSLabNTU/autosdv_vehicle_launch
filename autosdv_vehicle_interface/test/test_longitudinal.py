@@ -183,11 +183,11 @@ def test_override_beats_everything_including_full_stop_targets():
 # ---------------------------------------------------------- plug-in faults
 
 def test_plugin_exception_goes_neutral_and_logs(logger):
-    shell, ctl = make(Scripted(RuntimeError("student bug")), logger=logger)
+    shell, ctl = make(Scripted(RuntimeError("plug-in bug")), logger=logger)
     assert shell.step(0.0, 1.0, 0.05, 0.0) == INIT          # stopped: neutral
     assert shell.override_reason == OVERRIDE_CONTROLLER_FAULT
     errors = logger.at("error")
-    assert len(errors) == 1 and "student bug" in errors[0] and "Traceback" in errors[0]
+    assert len(errors) == 1 and "plug-in bug" in errors[0] and "Traceback" in errors[0]
 
 
 def test_plugin_exception_while_moving_brakes_first(logger):

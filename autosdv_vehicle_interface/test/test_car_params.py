@@ -45,7 +45,7 @@ BASE = ros_params(os.path.join(PARAMS, 'actuator.yaml'))
 
 
 def test_the_fleet_is_there():
-    """The cars lab2 names, and sim (the RC sim's and the benches'), have an instance file."""
+    """The fleet's cars, and sim (the RC sim's and the benches'), have an instance file."""
     assert {'sim', 'car_a', 'car_b', 'car_c'} <= set(car_profile.names(CONFIG))
 
 
@@ -72,7 +72,7 @@ def test_sim_is_actuator_yaml():
 
 # What every car sets. A file left partial would inherit car A's stop PWM.
 # tire_angle_to_steer_ratio is set only once measured: unset, actuator.yaml's
-# or a launch's stand-in (Lab 2's actuator_param_overrides) applies.
+# or a launch's stand-in (the waypoint follower's actuator_param_overrides) applies.
 REQUIRED = {'init_pwm', 'brake_pwm', 'init_steer', 'min_steer', 'max_steer'}
 # The ESC's measured points (actuator.yaml: 0 = not measured) likewise.
 ESC_POINTS = {'forward_start_pwm', 'forward_hold_pwm', 'reverse_stop_pwm',

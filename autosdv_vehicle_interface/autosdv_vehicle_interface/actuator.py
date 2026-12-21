@@ -130,12 +130,12 @@ class AutoSdvActuator(Node):
 
         # Sim only: the plant's clock handshake (hal.py). A tick whose velocity report
         # has not arrived yet is held until it does, then acknowledged. So is a tick whose
-        # control command has not: when path_tracker takes part (Lab 2 Part 1), the command
+        # control command has not: when path_tracker takes part (a stack may add it), the command
         # stamped with its latest deadline at or before the tick. That second gate is
         # dropped if no such command comes within command_hold_timeout (wall), e.g. when
         # vehicle_cmd_gate stops forwarding, and re-armed by the next command. A third gate
-        # does the same for ~/input/emergency when its source takes part (EMERGENCY: Lab 2
-        # Part 1's scenario), so an e-stop lands on the same tick in every run. A gate whose
+        # does the same for ~/input/emergency when its source takes part (EMERGENCY: a
+        # scenario's e-stop timer), so an e-stop lands on the same tick in every run. A gate whose
         # participant never acknowledges (every other stack) never arms.
         self._report_gate = ReportGate()
         self._command_gate = ReportGate(PATH_TRACKER)

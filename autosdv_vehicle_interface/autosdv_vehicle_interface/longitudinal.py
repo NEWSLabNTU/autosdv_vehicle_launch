@@ -27,8 +27,8 @@ The wheel speed fault (``wheel_speed_check_enabled``) is the one override the
 shell raises from what it observes rather than from an input. A velocity
 report can be fresh and still wrong: a hall sensor that is unplugged, on the
 wrong pin or out of its magnet's reach reports 0.0 at its usual rate, and the
-plug-in, seeing the car stopped, raises the throttle to ``max_pwm`` (Lab 2,
-car B, 2026-10-27: 404 to 445 in six seconds, into a wall). So the shell
+plug-in, seeing the car stopped, raises the throttle to ``max_pwm`` (car B,
+2026-10-27: 404 to 445 in six seconds, into a wall). So the shell
 watches its own output: driven at ``forward_start_pwm +
 wheel_speed_check_pwm_margin`` or above for ``wheel_speed_check_time`` while
 the measured speed stays below ``wheel_speed_check_min_speed``, it latches the

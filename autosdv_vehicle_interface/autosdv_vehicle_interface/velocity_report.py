@@ -4,7 +4,7 @@ Velocity report node for AutoSDV.
 
 Measures the vehicle's speed from a rear wheel's hall-sensor edges. The
 arithmetic is VelocityEstimator's (velocity_estimator.py), shared with the
-rc_sim lockstep grader; this node supplies one edge per magnet and the clock.
+rc_sim headless lockstep run; this node supplies one edge per magnet and the clock.
 
 ``hardware``: ``real`` (the default) or ``sim`` (SimGPIO: edges from the
 autosdv_rc_sim plant, each carrying its true time). On the car the edges come

@@ -15,7 +15,7 @@ are (an include of `vehicle_param.launch.py`). Re-diff after an Autoware upgrade
 
 | file | change | why |
 |---|---|---|
-| `start_planner.param.yaml` | `enable_back` false, freespace pull-out off | the car cannot reverse; a pull-out that backs up first leaves it parked at the start (Lab 3's second lap, from a stop 13 deg off the lane) |
+| `start_planner.param.yaml` | `enable_back` false, freespace pull-out off | the car cannot reverse; a pull-out that backs up first leaves it parked at the start (seen on an indoor loop's second lap, from a stop 13 deg off the lane) |
 | (module preset) | `launch_start_planner_module` false | from a stop a few degrees off the lane its pull-outs reverse, or with reversing off find no forward path and hold the car; a loop has nothing to pull out of. Set in the planning component whenever `start_planner.param.yaml` resolves here |
 | `goal_planner.param.yaml` | backward-arc and freespace parking off | both reverse; freespace parking also runs its own planning thread, and the behavior planner once crashed tearing the goal planner's threads down on a route change |
 | `behavior_path_planner.param.yaml` | path interval 2.0 -> 0.5 m | a 2 m interval cuts a 1.5 m corner into straight chords |

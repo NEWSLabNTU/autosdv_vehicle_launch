@@ -3,8 +3,8 @@
 The actuator's control logic, free of ROS.
 
 actuator.py wraps this class: it turns ROS messages into the calls below and
-writes the returned PWM to the PCA9685. The rc_sim lockstep grader drives the
-same class directly, so a graded run is the car's code, tick for tick.
+writes the returned PWM to the PCA9685. The rc_sim headless lockstep run drives the
+same class directly, so a headless run is the car's code, tick for tick.
 
 Times are seconds on clocks the caller chooses: ``now`` for the PID's dt and
 the shell (the node: wall time, or the ROS clock under use_sim_time), and

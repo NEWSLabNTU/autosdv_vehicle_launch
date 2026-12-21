@@ -32,11 +32,11 @@ PARAMS = {
 
 
 @pytest.fixture
-def student_module():
-    """Provide a throwaway module standing in for a student's speed_pid.py."""
-    mod = types.ModuleType("fake_student_pkg.speed_pid")
+def plugin_module():
+    """Provide a throwaway module standing in for a plug-in speed_pid.py."""
+    mod = types.ModuleType("fake_plugin_pkg.speed_pid")
 
-    class StudentPID:
+    class PluginPID:
         def __init__(self, params):
             self.params = params
             self.kp = params.get("kp", 1.0)
@@ -54,15 +54,15 @@ def student_module():
         def reset(self):
             pass
 
-    mod.StudentPID = StudentPID
+    mod.PluginPID = PluginPID
     mod.NoUpdate = NoUpdate
-    pkg = types.ModuleType("fake_student_pkg")
+    pkg = types.ModuleType("fake_plugin_pkg")
     pkg.__path__ = []
-    sys.modules["fake_student_pkg"] = pkg
-    sys.modules["fake_student_pkg.speed_pid"] = mod
+    sys.modules["fake_plugin_pkg"] = pkg
+    sys.modules["fake_plugin_pkg.speed_pid"] = mod
     yield mod
-    del sys.modules["fake_student_pkg.speed_pid"]
-    del sys.modules["fake_student_pkg"]
+    del sys.modules["fake_plugin_pkg.speed_pid"]
+    del sys.modules["fake_plugin_pkg"]
 
 
 @pytest.mark.parametrize("spec,expected", [
@@ -87,22 +87,22 @@ def test_default_controller(spec):
     assert isinstance(ctl, SpeedPID)
 
 
-def test_load_student_controller_with_params(student_module):
+def test_load_plugin_controller_with_params(plugin_module):
     params = dict(PARAMS, kp=40.0)
-    ctl = load_speed_controller("fake_student_pkg.speed_pid:StudentPID", params)
+    ctl = load_speed_controller("fake_plugin_pkg.speed_pid:PluginPID", params)
     assert ctl.kp == 40.0
     assert ctl.update(1.0, 0.5, 0.01) == 390
     params["kp"] = 0.0  # the controller holds its own copy
     assert ctl.params["kp"] == 40.0
 
 
-def test_load_errors(student_module):
+def test_load_errors(plugin_module):
     with pytest.raises(ImportError):
         load_speed_controller("no_such_pkg.speed_pid:SpeedPID", PARAMS)
     with pytest.raises(AttributeError):
-        load_speed_controller("fake_student_pkg.speed_pid:Missing", PARAMS)
+        load_speed_controller("fake_plugin_pkg.speed_pid:Missing", PARAMS)
     with pytest.raises(TypeError):
-        load_speed_controller("fake_student_pkg.speed_pid:NoUpdate", PARAMS)
+        load_speed_controller("fake_plugin_pkg.speed_pid:NoUpdate", PARAMS)
 
 
 def test_default_controller_output_and_reset():

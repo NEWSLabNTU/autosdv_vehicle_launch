@@ -34,8 +34,8 @@ VELOCITY_REPORT = 'velocity_report'     # the participants' names in an ack
 # dimension is labelled "until_ns=<ns>" (data stays the edge stamps). See SimGPIO.
 EDGES_UNTIL = 'until_ns='
 ACTUATOR = 'actuator'
-PATH_TRACKER = 'path_tracker'           # Lab 2 Part 1: the target's source, through the gate
-EMERGENCY = 'emergency'                 # Lab 2 Part 1: the e-stop's source (lab2_part1_scenario)
+PATH_TRACKER = 'path_tracker'           # optional: the target's source, through the gate
+EMERGENCY = 'emergency'                 # optional: the e-stop's source (a scenario node)
 
 
 def check_hardware(value: str) -> str:

@@ -123,7 +123,7 @@ emergency-stop behaviour (the gate's own rule) -- or, with
 of `vehicle_interface.launch.xml` and defaults to false, which leaves a
 comfortable stop to the planner as stock Autoware does. Turn it on for a
 planner that bypasses Autoware planning and so ignores the velocity limit a
-comfortable stop acts through; the Lab 2 launch does.
+comfortable stop acts through; the waypoint follower's launch does.
 
 **On exit** -- normal shutdown, SIGINT, SIGTERM, or an exception out of the
 executor -- the node cancels its timer and writes `init_pwm` to the motor and
@@ -502,7 +502,7 @@ is used exactly as before.
 
 The per-tick logic lives in `actuator_core.ActuatorCore` and the speed
 estimate in `velocity_estimator.VelocityEstimator`; the nodes only wrap them,
-which is what lets the rc_sim grader run the car's code without ROS.
+which is what lets the rc_sim headless run use the car's code without ROS.
 
 ## Hardware Interface
 

@@ -2,8 +2,8 @@
 """
 Wheel speed from hall-sensor edges: velocity_report's arithmetic, without ROS.
 
-Shared by the velocity_report node and the rc_sim lockstep grader, so a
-graded run measures speed with the car's code. Times are integer
+Shared by the velocity_report node and the rc_sim headless lockstep run, so a
+headless run measures speed with the car's code. Times are integer
 nanoseconds, the unit of the ROS clock, which keeps the arithmetic identical
 to the node's ``(now - last).nanoseconds / 10**9``.
 
