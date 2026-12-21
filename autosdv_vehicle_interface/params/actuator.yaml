@@ -47,8 +47,8 @@
     # (speed_controller.py, AckermannSpeedPID); a car turns it on in its
     # individual_params speed_controller.param.yaml, with its tuned gains.
     # speed_controller_params overrides both, but only where a launch file
-    # forwards it to vehicle_interface.launch.xml (the RC simulator, the Lab 2
-    # and coach launches). `just launch` does not: Autoware's vehicle.launch.xml
+    # forwards it to vehicle_interface.launch.xml (the RC simulator and the
+    # waypoint follower). `just launch` does not: Autoware's vehicle.launch.xml
     # passes only vehicle_id and the converter arguments.
     esc_deadzone_compensation: false
     # The lowest drive command while moving; 0 = forward_hold_pwm + 1
