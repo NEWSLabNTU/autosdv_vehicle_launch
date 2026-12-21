@@ -19,3 +19,6 @@ ament_auto_package(INSTALL_TO_SHARE
   urdf
   config
 )
+
+# Files that differ on another Autoware version: autoware/<version>/ (autosdv_cmake).
+autosdv_install_autoware_overlay()

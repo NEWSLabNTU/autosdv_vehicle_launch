@@ -15,6 +15,12 @@ copy it from `autosdv_launch/config/` to the same sub-path here and resolve its
 argument in `autosdv_launch`'s `tier4_planning_component.launch.xml` the way the others
 are (an include of `vehicle_param.launch.py`). Re-diff after an Autoware upgrade.
 
+**Autoware 2.1.0** added keys to five of these files, so a 2.1.0 build installs its own copies
+over them, from `autoware/2.1.0/config/planning/` in this package's source: 2.1.0's files with
+the same changes. `trajectory_checker.param.yaml` and `velocity_smoother.param.yaml` have the
+same keys in both versions and are shared. `direction_change.param.yaml` exists only there (the
+module is 2.1.0's, off by default). A change to one of the five goes into both copies.
+
 | file | change | why |
 |---|---|---|
 | `start_planner.param.yaml` | `enable_back` false, freespace pull-out off | the car cannot reverse; a pull-out that backs up first leaves it parked at the start (seen on an indoor loop's second lap, from a stop 13 deg off the lane) |
