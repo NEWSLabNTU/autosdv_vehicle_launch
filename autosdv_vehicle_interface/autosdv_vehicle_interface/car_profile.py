@@ -22,7 +22,7 @@ or model the car offline, so they read the numbers from the one place instead
 of keeping a copy::
 
     from autosdv_vehicle_interface import car_profile
-    p = car_profile.load('car_b')       # {'init_pwm': 395, 'init_steer': 400, ...}
+    p = car_profile.load('car_b')       # {'init_pwm': 390, 'init_steer': 400, ...}
     car_profile.names()                 # ['car_a', 'car_b', 'car_c']
 """
 import argparse

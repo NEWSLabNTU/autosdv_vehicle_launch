@@ -6,7 +6,7 @@ Usage: python3 stop_motor.py --vehicle-id car_a|car_b|car_c
 
 The neutral and steering centre are the car's own
 (individual_params/config/<vehicle_id>/autosdv_vehicle/actuator.param.yaml):
-car A stops at 370, car B at 395, and 370 on car B is below neutral = brake/reverse.
+car A stops at 380, car B at 390, and 380 on car B is below neutral = brake/reverse.
 """
 
 import time

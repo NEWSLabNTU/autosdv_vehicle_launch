@@ -89,7 +89,7 @@ class AutoSdvActuator(Node):
         # Declare all parameters
         self.declare_all_parameters()
 
-        # The cars differ in their stop PWM (car A 370, car B 395), so the node
+        # The cars differ in their stop PWM (car A 380, car B 390), so the node
         # refuses to guess one: the wrong neutral drives a car instead of
         # stopping it. Raised before any PWM driver exists, so nothing is written.
         vehicle_id = self.get_parameter('vehicle_id').value
