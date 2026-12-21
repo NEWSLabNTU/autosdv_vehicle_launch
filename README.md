@@ -18,6 +18,7 @@ Located in `autosdv_vehicle_description/`, this package contains:
 
 - URDF models for the vehicle (`urdf/vehicle.xacro`)
 - Vehicle information parameters (`config/vehicle_info.param.yaml`)
+- The RC car's planning parameters (`config/planning/`), which AutoSDV's launch loads in place of Autoware's whenever `vehicle_model:=autosdv_vehicle`; see `config/planning/README.md`
 - 3D meshes of the vehicle (`mesh/`)
 
 ### 2. AutoSDV Vehicle Interface
